@@ -42,7 +42,8 @@ These are disposable lab credentials only. The training database includes synthe
 │   └── threat-model.md
 ├── sast/
 │   ├── deps.json                     # Raw npm audit output
-│   └── semgrep.json                  # Raw Semgrep output
+│   ├── semgrep.json                  # Raw Semgrep output
+│   └── shipshield-summary.txt        # User-provided excerpt; full report pending
 ├── screenshots/                      # Reserved for future evidence
 ├── src/
 │   └── server.js
@@ -86,9 +87,9 @@ Threat surfaces and findings are in [documentation/threat-model.md](documentatio
 - [x] M09 cookie flags and M14 refund concurrency kept conditional
 - [x] Manual-review commit — `91a1bcf6b5052c6c5f5ff10a0ced6104e20997e5`, committed `2026-12-03T00:36:40-05:00`
 - [x] GitHub push — `main` pushed to the public repository without force; verified remote ref
-- [ ] ShipShield report and score — waiting for user-provided scan evidence
+- [ ] ShipShield developer report — score summary received (21/100 security, 85/100 compliance); full 9-finding technical details still pending
 - [x] Semgrep CE 1.188.0 — 2 results, both matching M03 at separate source locations; raw output in `sast/semgrep.json`
 - [x] npm audit 10.9.1 — 9 vulnerable package entries (6 high, 3 low); raw output in `sast/deps.json`
 - [ ] Peer review, remediation, CTOScore PDFs, final comparison and memo — pending the required real evidence
 
-Use [submission-checklist.md](submission-checklist.md) for all assignment deliverables and their current status. See [documentation/scan-evidence.md](documentation/scan-evidence.md) for tool versions, timestamps, hashes, and actual results. `SUBMISSION_DELIVERABLES/` and `CPS5981_Unit09_Submission.zip` currently contain verified work but are explicitly **in progress, not final-ready**. Missing external evidence and dependent reports are omitted, not replaced with fake reports or PDFs.
+Use [submission-checklist.md](submission-checklist.md) for all assignment deliverables and their current status. See [documentation/scan-evidence.md](documentation/scan-evidence.md) for tool versions, timestamps, hashes, and actual results. ShipShield's summary excerpt is preserved in `sast/shipshield-summary.txt`; its detailed developer report is still pending. `SUBMISSION_DELIVERABLES/` and `CPS5981_Unit09_Submission.zip` currently contain verified work but are explicitly **in progress, not final-ready**. Missing external evidence and dependent reports are omitted, not replaced by fake reports or PDFs.

@@ -1,0 +1,101 @@
+21
+/ 100
+Security
+Stop and fix now
+Critical holes that could leak data or run up your bill.
+
+1 critical
+6 high
+2 medium
+0 low
+85
+/ 100
+Compliance & trust
+Launch-ready basics in place
+Still review the manual checklist items.
+Your fix list
+8 things to fix
+Start with the 6 urgent ones at the top. Tap a card to see what is wrong and how to fix it, or let us walk you through them one at a time.
+
+0 of 8 healed
+Fix them one at a time
+1
+Fix right now
+Users can trick your database
+Your code glues what a user types right into a database command.
+Safety
+2
+Fix today
+Your login secret is easy to guess
+The secret that signs login passes is short or typed in the code.
+Safety
+3
+Fix today
+Passwords are saved the weak way
+Passwords are scrambled with an old method that is easy to crack.
+Safety · found in 5 places
+4
+Fix this week
+Every website can talk to your app
+Your app says yes to requests from any website on the internet.
+Safety
+5
+Fix this week
+No limit on login tries
+Your login or sign-up page lets people try again and again with no limit.
+Safety
+6
+Fix today
+Add a privacy policy
+You need a page that says what data you collect and why.
+Legal pages
+7
+Fix today
+Add terms of service
+You need a page with the rules for using your app.
+Legal pages
+8
+Fix today
+Show who you are
+Visitors should see your real business name and how to reach you.
+Trust
+Before you launch, also take a look
+We cannot check these from code alone. They take a minute each.
+
+1
+Take a look
+Add a refund policy
+You need a page that says how refunds work.
+Legal pages
+2
+Take a look
+Make your site work for everyone
+Parts of your site are hard to use for people with disabilities.
+Access for everyone
+3
+Take a look
+Add a cookie policy
+You need a page that lists the cookies your site uses.
+Privacy
+4
+Take a look
+Name your buttons clearly
+Buttons should say what they do.
+Access for everyone
+5
+Take a look
+Only ask for what you need
+Only collect the data your app really uses.
+Privacy
+6
+Take a look
+Make forms work with a keyboard
+People should be able to fill in forms using only a keyboard.
+Access for everyone
+How urgent:
+Fix right now
+Fix today
+Fix this week
+Good to fix
+
+Full technical report for developers · 9 findings

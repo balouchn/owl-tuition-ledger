@@ -1,26 +1,94 @@
-# CPS 5981 Unit 09 — Submission Evidence Package (In Progress)
+# Owl Tuition Ledger (Local Training Reconstruction)
 
-This folder is an organized working package, **not yet a complete or final-ready submission**. It contains only artifacts that currently exist and have evidence. Missing external reports, peer feedback, remediation evidence, and CTOScore PDFs are intentionally omitted rather than replaced with placeholders.
+> **Warning:** This is an intentionally vulnerable, local-only software-assurance training application. It contains insecure authentication, access-control, input-handling, and payment logic. Do not deploy it, expose it to a network, or use real personal or payment data. The application binds to `127.0.0.1` only.
 
-The application and findings are an independent local-only reconstruction, not the instructor's original source. It implements 14 vulnerability behaviors; command-injection cases K06 and K07 were intentionally omitted. The manual review confirms 12 findings, with M09 and M14 retained as conditional. Do not deploy the app.
+This repository is an independent reconstruction based on the CPS 5981 Unit 09 assignment materials. It is **not** the instructor's original workbench or source code. Its routes, source lines, database, test behavior, and any scanner results differ from the instructor's. The reconstruction has 14 implemented vulnerability behaviors; command-execution defects K06 and K07 are intentionally omitted rather than implemented as runnable shell sinks. Manual review confirms 12 findings; cookie flags and refund concurrency remain conditional pending context/business-rule confirmation. See [manual-findings.md](manual-findings.md).
 
-## Included files
+## Requirements and local setup
 
-- `manual-findings.md` — the 12 source-supported manual findings, plus separately labeled conditional-review notes and reconstruction limits.
-- `threat-model.md` — assets, roles, trust boundaries, money path, route risks, and reconstruction scope.
-- `source/src/server.js` — current reconstructed Express/SQLite API.
-- `source/test/server.test.js` — current local smoke tests.
-- `source/package.json` and `source/package-lock.json` — runtime dependencies and reproducible install metadata.
-- `sast/semgrep.json` — unmodified Semgrep JSON output from the local run.
-- `sast/deps.json` — unmodified npm audit JSON output, including the nonzero audit result.
-- `documentation/scan-evidence.md` — tool versions, timestamps, hashes, and actual current scanner results.
-- `documentation/scanner-runbook.md` — commands and steps for pending ShipShield evidence.
-- `documentation/ctoscore-guide.md` — steps for creating real before/after CTOScore PDFs.
-- `evidence/commit-history.txt` — actual commit IDs and timestamps, including the review-before-scan commit.
-- `evidence/test-results.txt` — actual test and syntax-check output.
-- `evidence/peer-review.md` — checklist for a classmate; it contains no claimed peer results.
-- `submission-checklist.md` — current status of all assignment requirements.
+- Node.js 22.5 or newer (uses the built-in `node:sqlite` module)
+- npm
 
-## Intentionally omitted until evidence exists
+From this directory:
 
-The following are not present because they require real external results or later work: `sast/shipshield.txt`, `comparison.md`, `remediation.md`, `Analysis-Memo-9.md`, `ctoscore/before.pdf`, and `ctoscore/after.pdf`. Obtain the ShipShield report and score, real peer feedback, complete the evidence-based comparison and remediation, and provide both original CTOScore PDFs before calling this package complete.
+```powershell
+npm install --no-audit
+npm test
+npm start
+```
+
+The app listens at `http://127.0.0.1:3000`. To use another local port, set `$env:PORT` before `npm start`; do not bind the app to a public or LAN interface. The SQLite database is generated at `data/owl.sqlite` and is ignored by Git.
+
+Training credentials:
+
+| Role | Email | Password |
+|---|---|---|
+| Student | `alice@example.test` | `student123` |
+| Student | `bob@example.test` | `student123` |
+| Bursar | `casey@example.test` | `bursar123` |
+
+These are disposable lab credentials only. The training database includes synthetic outstanding balances (Alice: `$1,250.00`; Bob: `$800.00`) and tuition payment records.
+
+## Project structure
+
+```text
+.
+├── ctoscore/                         # Reserved for a future phase
+├── documentation/
+│   ├── ctoscore-guide.md
+│   ├── manual-review-candidates.md   # Review history
+│   ├── scan-evidence.md
+│   ├── scanner-runbook.md
+│   └── threat-model.md
+├── sast/
+│   ├── deps.json                     # Raw npm audit output
+│   └── semgrep.json                  # Raw Semgrep output
+├── screenshots/                      # Reserved for future evidence
+├── src/
+│   └── server.js
+├── test/
+│   └── server.test.js
+├── manual-findings.md
+├── peer-review.md
+├── submission-checklist.md
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── README.md
+├── SUBMISSION_DELIVERABLES/          # Evidence package in progress; not final-ready
+└── CPS5981_Unit09_Submission.zip     # Current package; recreate as evidence is added
+```
+
+## API routes
+
+All routes are served under `127.0.0.1:3000`. Except `/api/health`, routes require a bearer token from login.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/health` | Local health check |
+| `POST /api/login` | Authenticate a seeded student or bursar |
+| `POST /api/password-reset` | Issue a training reset token |
+| `POST /api/password-reset/confirm` | Change a password using a reset token |
+| `GET /api/students?name=...` | Search student profiles |
+| `PUT /api/students/:id/profile` | Update a student's profile |
+| `GET /api/payments/:id` | Look up a payment |
+| `POST /api/payments/:id/refund` | Record a refund |
+| `GET /api/payments/:id/receipt` | Render an HTML receipt |
+| `GET /api/export.csv` | Export payment data |
+
+Threat surfaces and findings are in [documentation/threat-model.md](documentation/threat-model.md), [documentation/manual-review-candidates.md](documentation/manual-review-candidates.md), and [manual-findings.md](manual-findings.md).
+
+## Assignment status
+
+- [x] Local application skeleton, Express API, SQLite seed data, tests
+- [x] Threat model and route inventory
+- [x] Manual review completed from this reconstructed source; 12 findings recorded
+- [x] M09 cookie flags and M14 refund concurrency kept conditional
+- [x] Manual-review commit — `91a1bcf6b5052c6c5f5ff10a0ced6104e20997e5`, committed `2026-12-03T00:36:40-05:00`
+- [x] GitHub push — `main` pushed to the public repository without force; verified remote ref
+- [ ] ShipShield developer report — score summary received (21/100 security, 85/100 compliance); full 9-finding technical details still pending
+- [x] Semgrep CE 1.188.0 — 2 results, both matching M03 at separate source locations; raw output in `sast/semgrep.json`
+- [x] npm audit 10.9.1 — 9 vulnerable package entries (6 high, 3 low); raw output in `sast/deps.json`
+- [ ] Peer review, remediation, CTOScore PDFs, final comparison and memo — pending the required real evidence
+
+Use [submission-checklist.md](submission-checklist.md) for all assignment deliverables and their current status. See [documentation/scan-evidence.md](documentation/scan-evidence.md) for tool versions, timestamps, hashes, and actual results. ShipShield's summary excerpt is preserved in `sast/shipshield-summary.txt`; its detailed developer report is still pending. `SUBMISSION_DELIVERABLES/` and `CPS5981_Unit09_Submission.zip` currently contain verified work but are explicitly **in progress, not final-ready**. Missing external evidence and dependent reports are omitted, not replaced by fake reports or PDFs.

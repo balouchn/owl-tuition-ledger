@@ -45,6 +45,12 @@ Both scan-output file timestamps are later than the manual-review commit timesta
 
 The raw npm output is authoritative for advisory details, dependency paths, and fix availability. Do not treat every dependency advisory as one of the 12 manually confirmed application-code defects.
 
-## ShipShield
+## ShipShield Free
 
-**Waiting for the user's actual paste-scan report and score.** No ShipShield result is claimed here. Follow `documentation/scanner-runbook.md`; after receiving the full report, save it unchanged as `sast/shipshield.txt`.
+- **Evidence received:** User-pasted summary excerpt, preserved verbatim as `sast/shipshield-summary.txt`.
+- **Displayed security score:** 21/100.
+- **Displayed compliance/trust score:** 85/100.
+- **Displayed security severity counts:** 1 critical, 6 high, 2 medium, 0 low.
+- **Displayed fix list:** 8 items, including SQL injection, weak JWT secret, MD5 password storage, wildcard CORS, missing login throttling, and non-code legal/trust items.
+- **Limitation:** The supplied text ends by pointing to a “Full technical report for developers · 9 findings” but does not include the nine detailed findings, source lines, or technical classifications. Therefore, the full report has not been received, `sast/shipshield.txt` is not yet created, and no ShipShield findings have been individually classified or mapped to the 12 manual findings.
+- **Next step:** Provide the expanded/downloaded full technical report as it appears in ShipShield. Preserve that full report unchanged as `sast/shipshield.txt`.
