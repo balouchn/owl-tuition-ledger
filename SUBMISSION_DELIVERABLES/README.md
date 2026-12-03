@@ -10,6 +10,7 @@ The application and findings are an independent local-only reconstruction, not t
 - `threat-model.md` — assets, roles, trust boundaries, money path, route risks, and reconstruction scope.
 - `source/src/server.js` — current reconstructed Express/SQLite API.
 - `source/test/server.test.js` — current local smoke tests.
+- `source/package.json` and `source/package-lock.json` — runtime dependencies and reproducible install metadata.
 - `sast/semgrep.json` — unmodified Semgrep JSON output from the local run.
 - `sast/deps.json` — unmodified npm audit JSON output, including the nonzero audit result.
 - `documentation/scan-evidence.md` — tool versions, timestamps, hashes, and actual current scanner results.
