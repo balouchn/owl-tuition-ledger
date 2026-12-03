@@ -1,0 +1,25 @@
+# CPS 5981 Unit 09 Submission Checklist
+
+This checklist distinguishes completed project work from evidence that still requires an external action or real reviewer input. The reconstruction is not the instructor's original application. The original paper's K06 and K07 command-injection behaviors were intentionally omitted.
+
+| Requirement | Status | Evidence / next action |
+|---|---|---|
+| Local Express/SQLite training app and sample users/payments/balances | Complete | `src/server.js`; binds to loopback only |
+| Application routes and automated smoke tests | Complete | `src/server.js`, `test/server.test.js`; latest run: 5 tests passed |
+| Threat model | Complete | `documentation/threat-model.md` |
+| Manual review before scanning | Complete | `manual-findings.md` records 12 confirmed findings; M09/M14 are conditional |
+| Manual review Git commit before scans | Waiting for my evidence | Create and record the real local commit first |
+| Public GitHub repository connection and push | Waiting for my evidence | Repository exists and is public, but no remote branches were found and GitHub CLI is not authenticated; authenticate and push without overwriting existing work |
+| ShipShield Free raw report and score | Waiting for my evidence | User must run the paste scan and provide the unmodified technical report/score |
+| Semgrep raw JSON | Waiting for my evidence | Run only after manual-review commit; preserve `sast/semgrep.json` |
+| npm audit raw JSON | Waiting for my evidence | Run only after manual-review commit; preserve `sast/deps.json` |
+| Four-set comparison and tool precision/recall | Waiting for my evidence | Requires actual ShipShield report, Semgrep JSON, npm audit evidence, and later peer review for M |
+| Peer review | Waiting for my evidence | Obtain real classmate feedback and complete `peer-review.md` |
+| Vulnerability remediation and per-finding commits | Waiting for my evidence | First complete comparison to identify true positives and human-only findings; then fix/test/commit individually |
+| CTOScore before/after PDFs | Waiting for my evidence | Follow `documentation/ctoscore-guide.md`; provide original PDFs |
+| Analysis Memo 9 | Waiting for my evidence | Complete after actual comparison, peer feedback, and remediation evidence exist |
+| Submission folder and ZIP | Waiting for my evidence | Only final, evidenced files will be copied; current package remains explicitly incomplete |
+| Instructor-original source or all 16 defects | Not applicable, with explanation | Original workbench/source was unavailable; K06/K07 command execution was intentionally omitted |
+| Deployment | Not applicable, with explanation | The app must remain local-only and must not be deployed or network-exposed |
+
+Do not mark the submission folder complete until every required external item above has been provided and verified.

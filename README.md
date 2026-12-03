@@ -1,0 +1,86 @@
+# Owl Tuition Ledger (Local Training Reconstruction)
+
+> **Warning:** This is an intentionally vulnerable, local-only software-assurance training application. It contains insecure authentication, access-control, input-handling, and payment logic. Do not deploy it, expose it to a network, or use real personal or payment data. The application binds to `127.0.0.1` only.
+
+This repository is an independent reconstruction based on the CPS 5981 Unit 09 assignment materials. It is **not** the instructor's original workbench or source code. Its routes, source lines, database, test behavior, and any scanner results differ from the instructor's. The reconstruction has 14 implemented vulnerability behaviors; command-execution defects K06 and K07 are intentionally omitted rather than implemented as runnable shell sinks. Manual review confirms 12 findings; cookie flags and refund concurrency remain conditional pending context/business-rule confirmation. See [manual-findings.md](manual-findings.md).
+
+## Requirements and local setup
+
+- Node.js 22.5 or newer (uses the built-in `node:sqlite` module)
+- npm
+
+From this directory:
+
+```powershell
+npm install --no-audit
+npm test
+npm start
+```
+
+The app listens at `http://127.0.0.1:3000`. To use another local port, set `$env:PORT` before `npm start`; do not bind the app to a public or LAN interface. The SQLite database is generated at `data/owl.sqlite` and is ignored by Git.
+
+Training credentials:
+
+| Role | Email | Password |
+|---|---|---|
+| Student | `alice@example.test` | `student123` |
+| Student | `bob@example.test` | `student123` |
+| Bursar | `casey@example.test` | `bursar123` |
+
+These are disposable lab credentials only. The training database includes synthetic outstanding balances (Alice: `$1,250.00`; Bob: `$800.00`) and tuition payment records.
+
+## Project structure
+
+```text
+.
+├── ctoscore/                         # Reserved for a future phase
+├── documentation/
+│   ├── ctoscore-guide.md
+│   ├── manual-review-candidates.md   # Review history
+│   └── threat-model.md
+├── sast/                             # Raw outputs added after manual-review commit
+├── screenshots/                      # Reserved for future evidence
+├── src/
+│   └── server.js
+├── test/
+│   └── server.test.js
+├── manual-findings.md
+├── peer-review.md
+├── submission-checklist.md
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## API routes
+
+All routes are served under `127.0.0.1:3000`. Except `/api/health`, routes require a bearer token from login.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/health` | Local health check |
+| `POST /api/login` | Authenticate a seeded student or bursar |
+| `POST /api/password-reset` | Issue a training reset token |
+| `POST /api/password-reset/confirm` | Change a password using a reset token |
+| `GET /api/students?name=...` | Search student profiles |
+| `PUT /api/students/:id/profile` | Update a student's profile |
+| `GET /api/payments/:id` | Look up a payment |
+| `POST /api/payments/:id/refund` | Record a refund |
+| `GET /api/payments/:id/receipt` | Render an HTML receipt |
+| `GET /api/export.csv` | Export payment data |
+
+Threat surfaces and findings are in [documentation/threat-model.md](documentation/threat-model.md), [documentation/manual-review-candidates.md](documentation/manual-review-candidates.md), and [manual-findings.md](manual-findings.md).
+
+## Assignment status
+
+- [x] Local application skeleton, Express API, SQLite seed data, tests
+- [x] Threat model and route inventory
+- [x] Manual review completed from this reconstructed source; 12 findings recorded
+- [x] M09 cookie flags and M14 refund concurrency kept conditional
+- [ ] Manual-review commit — pending creation
+- [ ] GitHub push — repository is public and currently has no branches; GitHub CLI is not authenticated in this environment
+- [ ] ShipShield report and score — waiting for user-provided scan evidence
+- [ ] Semgrep and npm audit — run only after the manual-review commit
+- [ ] Peer review, remediation, CTOScore PDFs, final comparison and memo — pending the required real evidence
+
+Use [submission-checklist.md](submission-checklist.md) for all assignment deliverables and their current status. `SUBMISSION_DELIVERABLES/` and its ZIP are prepared only with complete, evidenced files; missing external evidence is not represented by fake reports or PDFs.
