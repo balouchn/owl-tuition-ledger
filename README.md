@@ -77,10 +77,10 @@ Threat surfaces and findings are in [documentation/threat-model.md](documentatio
 - [x] Threat model and route inventory
 - [x] Manual review completed from this reconstructed source; 12 findings recorded
 - [x] M09 cookie flags and M14 refund concurrency kept conditional
-- [ ] Manual-review commit — pending creation
-- [ ] GitHub push — repository is public and currently has no branches; GitHub CLI is not authenticated in this environment
+- [x] Manual-review commit — `91a1bcf6b5052c6c5f5ff10a0ced6104e20997e5`, committed `2026-12-03T00:36:40-05:00`
+- [x] GitHub push — `main` pushed to the public repository without force; verified remote ref
 - [ ] ShipShield report and score — waiting for user-provided scan evidence
-- [ ] Semgrep and npm audit — run only after the manual-review commit
+- [ ] Semgrep and npm audit — manual-review commit exists; run now and preserve raw outputs
 - [ ] Peer review, remediation, CTOScore PDFs, final comparison and memo — pending the required real evidence
 
 Use [submission-checklist.md](submission-checklist.md) for all assignment deliverables and their current status. `SUBMISSION_DELIVERABLES/` and its ZIP are prepared only with complete, evidenced files; missing external evidence is not represented by fake reports or PDFs.

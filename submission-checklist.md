@@ -8,11 +8,11 @@ This checklist distinguishes completed project work from evidence that still req
 | Application routes and automated smoke tests | Complete | `src/server.js`, `test/server.test.js`; latest run: 5 tests passed |
 | Threat model | Complete | `documentation/threat-model.md` |
 | Manual review before scanning | Complete | `manual-findings.md` records 12 confirmed findings; M09/M14 are conditional |
-| Manual review Git commit before scans | Waiting for my evidence | Create and record the real local commit first |
-| Public GitHub repository connection and push | Waiting for my evidence | Repository exists and is public, but no remote branches were found and GitHub CLI is not authenticated; authenticate and push without overwriting existing work |
+| Manual-review Git commit before scans | Complete | `91a1bcf6b5052c6c5f5ff10a0ced6104e20997e5`, committed `2026-12-03T00:36:40-05:00`; this predates every scanner run |
+| Public GitHub repository connection and push | Complete | Pushed `main` to `https://github.com/balouchn/owl-tuition-ledger`; normal non-force push created the remote branch |
 | ShipShield Free raw report and score | Waiting for my evidence | User must run the paste scan and provide the unmodified technical report/score |
-| Semgrep raw JSON | Waiting for my evidence | Run only after manual-review commit; preserve `sast/semgrep.json` |
-| npm audit raw JSON | Waiting for my evidence | Run only after manual-review commit; preserve `sast/deps.json` |
+| Semgrep raw JSON | Waiting for my evidence | Run now that the manual-review commit exists; preserve `sast/semgrep.json` |
+| npm audit raw JSON | Waiting for my evidence | Run now that the manual-review commit exists; preserve `sast/deps.json` |
 | Four-set comparison and tool precision/recall | Waiting for my evidence | Requires actual ShipShield report, Semgrep JSON, npm audit evidence, and later peer review for M |
 | Peer review | Waiting for my evidence | Obtain real classmate feedback and complete `peer-review.md` |
 | Vulnerability remediation and per-finding commits | Waiting for my evidence | First complete comparison to identify true positives and human-only findings; then fix/test/commit individually |
