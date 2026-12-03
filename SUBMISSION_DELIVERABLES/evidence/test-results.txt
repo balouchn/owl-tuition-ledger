@@ -1,0 +1,14 @@
+CPS 5981 Unit 09 local verification
+
+Command: npm test
+Exit code: 0
+Result: 5 tests passed; 0 failed.
+Covered health/login, seeded balance and payment data, authenticated lookup/search, unauthenticated access rejection, profile/receipt/refund/CSV routes, and password reset/confirmation.
+
+Command: node --check src/server.js
+Exit code: 0
+
+Command: node --check test/server.test.js
+Exit code: 0
+
+The test runner displayed Node's experimental node:sqlite warning. The checks were run against the local reconstruction; no scanner results are represented here.

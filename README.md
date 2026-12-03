@@ -53,7 +53,10 @@ These are disposable lab credentials only. The training database includes synthe
 ├── submission-checklist.md
 ├── .gitignore
 ├── package.json
-└── README.md
+├── package-lock.json
+├── README.md
+├── SUBMISSION_DELIVERABLES/          # Evidence package in progress; not final-ready
+└── CPS5981_Unit09_Submission.zip     # Current package; recreate as evidence is added
 ```
 
 ## API routes
@@ -88,4 +91,4 @@ Threat surfaces and findings are in [documentation/threat-model.md](documentatio
 - [x] npm audit 10.9.1 — 9 vulnerable package entries (6 high, 3 low); raw output in `sast/deps.json`
 - [ ] Peer review, remediation, CTOScore PDFs, final comparison and memo — pending the required real evidence
 
-Use [submission-checklist.md](submission-checklist.md) for all assignment deliverables and their current status. See [documentation/scan-evidence.md](documentation/scan-evidence.md) for tool versions, timestamps, hashes, and actual results. `SUBMISSION_DELIVERABLES/` and its ZIP will include only complete, evidenced files; missing external evidence will not be represented by fake reports or PDFs.
+Use [submission-checklist.md](submission-checklist.md) for all assignment deliverables and their current status. See [documentation/scan-evidence.md](documentation/scan-evidence.md) for tool versions, timestamps, hashes, and actual results. `SUBMISSION_DELIVERABLES/` and `CPS5981_Unit09_Submission.zip` currently contain verified work but are explicitly **in progress, not final-ready**. Missing external evidence and dependent reports are omitted, not replaced with fake reports or PDFs.

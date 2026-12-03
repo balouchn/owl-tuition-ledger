@@ -17,7 +17,15 @@ Do not paste credentials, real student data, or any secret. The source contains 
 
 ## Semgrep Community Edition — local run after commit
 
-Check `semgrep --version`. If it is unavailable, install Semgrep using its current official installation instructions for Windows/Python, then verify the installed version. Do not start a scan before the manual-review commit.
+Check `semgrep --version`. Semgrep 1.188.0 was installed for this workspace using pipx because it was not initially present. On Windows, if it is unavailable, run:
+
+```powershell
+python -m pip install --user pipx
+python -m pipx install semgrep
+python -m pipx ensurepath
+```
+
+Open a new terminal, then verify with `semgrep --version`. Do not start a scan before the manual-review commit.
 
 From the project root, run exactly:
 

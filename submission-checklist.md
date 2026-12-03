@@ -18,7 +18,7 @@ This checklist distinguishes completed project work from evidence that still req
 | Vulnerability remediation and per-finding commits | Waiting for my evidence | First complete comparison to identify true positives and human-only findings; then fix/test/commit individually |
 | CTOScore before/after PDFs | Waiting for my evidence | Follow `documentation/ctoscore-guide.md`; provide original PDFs |
 | Analysis Memo 9 | Waiting for my evidence | Complete after actual comparison, peer feedback, and remediation evidence exist |
-| Submission folder and ZIP | Waiting for my evidence | Only final, evidenced files will be copied; current package remains explicitly incomplete |
+| Submission folder and ZIP | Waiting for my evidence | An in-progress folder and ZIP exist with verified artifacts; ShipShield, comparison, remediation, memo, peer results, and CTOScore PDFs are omitted until real evidence/work exists |
 | Instructor-original source or all 16 defects | Not applicable, with explanation | Original workbench/source was unavailable; K06/K07 command execution was intentionally omitted |
 | Deployment | Not applicable, with explanation | The app must remain local-only and must not be deployed or network-exposed |
 
